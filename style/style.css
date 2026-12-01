@@ -1,0 +1,1123 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+
+:root {
+    --background: #080b0d;
+    --background-cards: #131519;
+    --background-header: #080B0C;
+    --btn: #1C9EFF;
+    --textos: #9B9FA3;
+    --textos-hover: #DFE1E4;
+    --titles: #F1F3F6;
+    --title-destaque: #00B8FF;
+    --vidro-btn: #082340;
+    --vidroTransparente: #0f172acc;
+    --borda: #ffffff14;
+    --borda-btn-black: #183365;
+    --borda-btn-hover: #0080ff;
+    --background-information: #0E1113;
+    --background-btn-black: #0c0f12;
+    --background-btn-detalhe: #272b31;
+    --text-btn-black: #FFFFFF;
+    --background-bloco-input: #0E1523;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    list-style: none;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--background);
+    max-width: 1200px; 
+    margin: 0 auto;  /*Tive que utlizar margin para centralizar o body, pois o justify-content bugava com o header.*/
+    padding: 0 24px;
+    overflow-x: hidden; /*Deixa sem rolagem horizontal.*/
+    color: var(--textos);
+}
+
+/* HEADER */
+
+.topo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100; /* Garante que fique por cima de tudo */
+    padding: 24px 0;
+    background-color: #080b0dcc; /* Fundo escuro translúcido para o blur aparecer */
+    border-bottom: 1px solid var(--borda);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px); /* Garante o blur funcione no Safari (iPhone/Mac) */
+}
+
+.topo-container {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    width: 100%;
+}
+
+.nav-menu {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.nav-menu ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    width: 100%;
+}
+
+.nav-menu .item-btn {
+    margin-left: auto; /* Empurra o botão azul para a direita no PC */
+}
+
+
+.nav-menu ul li:first-child { /* Empurra os links para o meio*/
+    margin-left: auto;
+}
+
+.link-top {
+    color: var(--textos);
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.5s ease;
+}
+
+.link-top:hover {
+    color: var(--textos-hover);
+}
+
+.link-top.destaque {
+    display: inline-block;
+    color: var(--text-btn-black);
+    background-color: var(--btn);
+    font-weight: 600;
+    font-size: 15px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.link-top.destaque:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.title-principal {
+    color: var(--titles);
+    font-size: 18px;
+    font-weight: 800;
+    text-decoration: none;
+    margin-right: auto;
+}
+
+.text-destaque {
+    color: var(--btn);
+}
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.menu-toggle .bar {
+    width: 24px;
+    height: 2px;
+    background-color: var(--titles);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* INICIO */
+
+.bloco-inicio {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-image: radial-gradient(ellipse 60% 45% at 50% 45%, rgba(0, 184, 255, 0.12), transparent 70%);
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+    
+h1 {
+    color: var(--titles);
+    font-size: 50px;
+}
+
+.card p {
+    max-width: 620px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.btn-inicio {
+    font-size: 20px;
+    color: var(--titles);
+    background-color: var(--btn);
+    padding: 18px 28px;
+    border-radius: 16px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-inicio:hover {
+    background-color: #00B8FF;
+    transform: translateY(-4px);
+}
+
+/* DESTAQUE */
+
+.bloco-destaque {
+    --calculo: 1; /*Criei uma variável para ajudar na mudança de estilo.*/
+    min-height: 75vh;
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.lista-destaque {
+    position: relative;
+    width: 100%;
+    min-height: 75vh;
+}
+
+.card-list {
+    position: absolute;
+    inset: 0;
+    width: min(70vh, 100%);/*Usa 70% da altura da tela, mas não deixa passar de 100% dela.*/
+    height: 100%;
+    margin: auto;
+    opacity: 0;
+    pointer-events: none; /*o card fica invisível e não bloqueia cliques em nada que esteja por baixo ou ao redor.*/
+    transform: translateX(calc(100vw * var(--calculo))); /*Se você clicar em Próximo, quero que o slide entre vindo de um lado. Se clicar em Anterior, quero que venha do outro lado.*/
+    transition: transform 0.5s ease, opacity 0.5s ease; /*diz para o navegador suavizar a mudança de posição*/
+}
+
+.card-list::before {
+    content: '';
+    position: absolute;
+    height: 200px;
+    width: 100%;
+    top: 50%;
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+    pointer-events: none;
+}
+
+.car-img {
+    position: absolute;
+    inset: 0;
+    top: 50%;
+    transform: translateY(-50%); /*Serve para centralizar o carro*/
+}
+
+.car-img img {
+    width: 100%;
+    transform: rotate(0deg);
+    transition: transform 0.6s ease 0.2s;
+}
+
+.content-carrossel {
+    position: absolute;
+    top: 4%;
+    right: 0;
+    width: 70%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 10px;
+    z-index: 2;
+}
+
+.content-carrossel .marca-car,
+.content-carrossel .title-car,
+.content-carrossel .car-descricao,
+.content-carrossel .btn-destaque {
+    opacity: 0;
+    transform: translateX(calc(120px * var(--calculo)));
+    transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.content-carrossel .marca-car {
+    transition-delay: 0.2s;
+}
+
+.content-carrossel .title-car {
+    transition-delay: 0.3s;
+}
+
+.content-carrossel .car-descricao {
+    transition-delay: 0.4s;
+}
+
+.content-carrossel .btn-destaque {
+    transition-delay: 0.5s;
+}
+
+.card-list.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+.card-list.active .car-img img {
+    transform: rotate(-20deg);
+}
+
+.card-list.active .content-carrossel .marca-car,
+.card-list.active .content-carrossel .title-car,
+.card-list.active .content-carrossel .car-descricao,
+.card-list.active .content-carrossel .btn-destaque {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.marca-car {
+    color: var(--title-destaque);
+    font-weight: bold;
+    line-height: 1em;
+}
+
+.title-car {
+    font-size: 4rem;
+    color: var(--titles);
+}
+
+.car-descricao {
+    font-size: 14px;
+    text-align: right;
+    max-width: 400px;
+    color: var(--textos);
+    line-height: 1.5;
+}
+
+.btn-destaque {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 12px;
+    padding: 12px 20px;
+    background: linear-gradient(to right, var(--btn), #0092be);
+    text-decoration: none;
+    color: var(--titles);
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.5s ease;
+}
+
+.btn-destaque:hover {
+    background: linear-gradient(to right, #00B8FF, var(--btn));
+    transform: translateY(-4px);
+}
+
+.number-indicators {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 200px;
+    width: 90vw;
+    max-width: 1150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 15px;
+    z-index: 1;
+    pointer-events: none; /*O navegador ignora este elemento na hora de detectar mouse, toque ou clique*/
+}
+
+.number-indicators ul {
+    display: flex;
+    gap: 10px;
+}
+
+.number-indicators ul li {
+    width: 25px;
+    height: 8px;
+    background-color: #DFE1E4;
+    border-radius: 999px;
+    transition: all 0.4s ease;
+}
+
+.number-indicators ul li.active {
+    width: 40px;
+    background-color: var(--title-destaque);
+}
+
+.arrows {
+    width: 80vw;
+    max-width: 1100px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    justify-content: space-between;
+    z-index: 2;
+}
+
+.botao-img:nth-child(1) img {
+    transform: scale(-1);
+}
+
+.botao-img {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--background-cards);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    background-color: #fff;
+}
+
+.botao-img img {
+    width: 24px;
+}
+
+.botao-img:hover {
+    background-color: var(--title-destaque);
+}
+
+.number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--titles);
+}
+
+.bloco {
+    padding: 80px 0px;
+    max-width: 1200px;
+}
+
+/* Bloco Lançamento */
+
+.bloco.lancamento {
+    padding: 0;
+}
+
+.card-lancamento {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px;
+    gap: 50px;
+}
+
+.car-descrition {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    
+}
+
+.texto-car {
+    max-width: 400px;
+    text-align: justify;
+    color: var(--textos);
+    line-height: 1.5;
+}
+
+.div-link {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn-link-lancamento {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 12px;
+    box-shadow: 0px 6px 20px #1b2b56;
+    padding: 12px 20px;
+    background: linear-gradient(to right, var(--btn), #0092be);
+    text-decoration: none;
+    color: var(--titles);
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-link-lancamento:hover {
+    background-color: #00B8FF;
+    transform: translateY(-4px);
+}
+
+.btn-lancamento {
+    border-radius: 12px;
+    padding: 12px 20px;
+    background-color: var(--background-btn-black);
+    border: 1px solid var(--borda);
+    text-decoration: none;
+    color: var(--titles);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-lancamento:hover {
+    background-color: var(--borda-btn-black);
+    border: 1px solid #0080ff;
+}
+
+.car-lancamento {
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+}
+
+.car-infomation {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background-color: var(--background-btn-black);
+    border: 1px solid var(--borda); 
+    border-radius: 16px;
+    margin-top: 24px;
+    overflow: hidden;
+}
+
+.bloco-text-lancamento {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 8px;
+    padding: 24px 32px;
+}
+
+/* Cria a linha divisória apenas ENTRE os itens */
+.bloco-text-lancamento + .bloco-text-lancamento {
+  border-left: 1px solid var(--borda);
+}
+
+.bloco-text-lancamento p {
+    font-size: 14px;
+    color: #8a94a6;
+}
+
+.bloco-text-lancamento span {
+    font-size: 26px;
+    font-weight: bold;
+    color: var(--titles);
+}
+
+/* Bloco Modelos */
+
+.card-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 60px;
+}
+
+.description-modelo {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.title-modelo {
+    font-size: 3rem;
+    color: var(--titles);
+}
+
+.btn-modelos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.btn-modelo {
+    padding: 8px 16px;
+    background-color: #0d1015;
+    color: var(--textos);
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 20px;
+    border: 1px solid var(--borda);
+    border-radius: 999px; /* Deixa totalmente redondo nas pontas */
+    transition: all 0.3s ease;
+}
+
+.btn-modelo:hover {
+    border-color: var(--borda-btn-black);
+    color: var(--text-btn-black);
+}
+
+.btn-active {
+    padding: 8px 16px;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 20px;
+    background-color: var(--btn);
+    border-radius: 24px;
+    border: none;
+    color: var(--text-btn-black);
+}
+
+/* Modelos */
+
+.container-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.card-car {
+    background-color: var(--background-cards);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    overflow: hidden; /* Corta os cantos superiores da imagem no formato do card */
+    transition: transform 0.4s ease, all 0.5s ease;
+}
+
+.card-car:hover {
+    transform: translateY(-5px);
+    border-color: var(--btn);
+}
+
+.card-img {
+    position: relative; /* Serve de referência para a etiqueta "Esportivos" */
+    width: 100%;
+    height: 200px; /* Altura fixa para todas as fotos ficarem alinhadas */
+    background-color: #0b0d10;
+    transition: transform 0.4s ease;
+}
+
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Preenche o espaço sem esticar ou achatar o carro */
+  object-position: center; /* Mantém o carro centralizado no corte */
+  display: block; /* Remove aquela bordinha branca fantasma embaixo da img */
+  transition: all 0.3s ease;
+}
+
+.card-car:hover .card-img img {
+  transform: scale(1.05);
+}
+
+.text-modelo-destaque {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background-color: var(--background-btn-black);
+    backdrop-filter: blur(6px);
+    color: var(--text-btn-black);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 999px; /* Deixa totalmente redondo nas pontas */
+    border: 1px solid var(--borda);
+    z-index: 1; /*Sem isso, quando passava o mouse por cima, o span sumia.*/
+}
+
+.card-infomation {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 20px;
+}
+
+.text {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.icone-velocimetro, .icone-engrenagem, .icone-posto {
+    width: 24px;
+    height: 24px;
+}
+
+.card-title {
+    display: flex;
+    justify-content: space-between;
+}
+
+.card-title h3 {
+    font-size: 1.6rem;
+    color: var(--titles);
+}
+
+.card-title span {
+    color: var(--textos);
+}
+
+.card-datalhe {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    padding-bottom: 10px;
+}
+
+.card-datalhe span {
+    color: var(--textos);
+    font-size: 14px;
+}
+
+.card-valor {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-top: 1px solid var(--borda);
+    padding: 20px 0px;
+}
+
+.info-destaque {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.info-destaque span {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-btn-black);
+}
+
+.info-destaque button {
+    border: none;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background-color: var(--background-btn-detalhe);
+    border: 1px solid var(--borda);
+    color: var(--text-btn-black);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.info-destaque button:hover {
+    background-color: #132233;
+    border: 1px solid var(--borda-btn-hover);
+}
+
+/* Bloco Tecnologias */
+
+.description-tecnologias {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 60px;
+}
+
+.description-tecnologias span {
+    font-size: 18px;
+    font-weight: normal;
+    color: var(--textos);
+
+}
+
+.grid-tecnologia {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.card-tecnologia {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: var(--background-cards);
+    border-radius: 20px;
+    border: 1px solid var(--borda);
+    padding: 24px;
+    transition: all 0.5s ease;
+}
+
+.card-tecnologia h3 {
+    color: var(--titles);
+}
+
+.card-tecnologia p {
+    line-height: 1.6; /*A altura da linha vai ser de 1.6*/
+    color: var(--textos);
+    
+}
+
+.card-tecnologia:hover {
+    transform: scale(1.03);
+    border-color: var(--borda-btn-hover);
+}
+
+.back-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #1833656e;
+    border-radius: 18px;
+    padding: 10px;
+    width: 50px;
+}
+
+.icone-tecnologias {
+    width: 30px;
+    height: 30px;
+}
+
+/* Bloco contato */
+
+.card-contato {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 32px 64px;
+    padding: 48px;
+    background-color: var(--background-bloco-input);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+}
+
+.card-description {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 32px;
+    background-color: var(--background-cards);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+}
+
+.form div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.label {
+    display: block;
+    color: var(--textos-hover);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.input {
+    background-color: var(--background-information);
+    color: var(--text-btn-black);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 15px 16px;
+    font-size: 15px;
+    width: 100%;
+    transition: border-color 0.2s ease;
+}
+
+.input::placeholder {
+    color: var(--textos);
+}
+
+.input:focus {
+    outline: none;
+    border-color: var(--btn);
+}
+
+.select { /*Como faço para ajeitar a setinha que ficou muito no canto ?*/
+    cursor: pointer;
+}
+
+.btn-input {
+    background-color: var(--btn);
+    border-radius: 12px;
+    border: none;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    color: var(--text-btn-black);
+    padding: 16px;
+    margin-top: 4px;
+    transition: filter 0.2s ease;
+    box-shadow: 0px 4px 20px var(--borda-btn-black);
+}
+
+.btn-input:hover {
+    filter: brightness(1.1); /*Acende a cor do botão quando passa o mouse*/
+}
+
+.feedback-email {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.85rem;
+    min-height: 1.2em;
+}
+
+.feedback-email.valido {
+    color: #00B8FF;
+}
+
+.feedback-email.invalido {
+    color: #ff6b6b;
+}
+
+.mensagem-contato {
+    margin-top: 12px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--textos);
+}
+
+.mensagem-contato.sucesso {
+    color: #00B8FF;
+}
+
+.mensagem-contato.erro {
+    color: #ff6b6b;
+}
+
+/* Footer */
+
+.rodape {
+    padding-top: 64px;
+    margin-top: 80px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr;
+    gap: 48px;
+    padding-bottom: 48px;
+}
+
+.card-footer h2 {
+    color: var(--titles);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase; /*Vai deixar todas as letras maiúsculas.*/
+    margin-bottom: 16px;
+}
+
+.card-footer h2 span {
+    color: var(--btn);
+}
+
+.card-footer p {
+    color: var(--textos);
+    font-size: 14px;
+    line-height: 1.6; /*A altura da linha vai ser de 1.6*/
+    margin-bottom: 12px;
+}
+
+.card-footer ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card-footer ul a {
+    color: var(--textos);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s ease;
+}
+
+.card-footer ul a:hover {
+    color: var(--textos-hover);
+}
+
+.footer-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-top: 1px solid var(--borda);
+    padding: 24px 0;
+    text-align: center;
+    color: var(--textos);
+    font-size: 13px;
+}
+
+
+
+/* Responsividade nos Tablets */
+
+@media (max-width: 1024px) {
+
+    .container-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-tecnologia {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card-contato {
+        grid-template-columns: 1fr;
+    }
+
+    /* DESTAQUE */
+
+    .title-car {
+        font-size: 3rem;
+    }
+
+    .content-carrossel {
+        width: 100%;
+        top: 10%;
+        right: 0;
+        align-items: end;
+        text-align: center;
+    }
+
+    .car-descricao {
+        text-align:right;
+    }
+
+    .arrows {
+        width: 92vw;
+        top: 75%;
+    }
+
+    .botao-img {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* Responsividade nos Celulares */
+
+@media (max-width: 768px) {
+
+    /* HEADER */
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--background-header);
+        border-bottom: 1px solid var(--borda);
+        padding: 24px;
+    }
+
+    .nav-menu.aberto {
+        display: block;
+    }
+
+    .nav-menu ul {
+        flex-direction: column;
+        align-items: start;
+        gap: 20px;
+    }
+
+    .nav-menu ul li:first-child,
+    .nav-menu .item-btn {
+        margin-left: 0;
+    }
+
+    .nav-menu .item-btn {
+        margin-left: 0;
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    .nav-menu .link-top.destaque {
+        display: block;
+        width: 100%;
+        text-align: center;
+    }
+
+    /* DESTAQUE */
+
+    .title-car {
+        font-size: 2.5rem;
+    }
+
+    .content-carrossel {
+        width: 100%;
+        top: 10%;
+        right: 0;
+        align-items: end;
+        text-align: center;
+    }
+
+    .car-descricao {
+        text-align:right;
+    }
+
+    .arrows {
+        width: 92vw;
+        top: 75%;
+    }
+
+    .botao-img {
+        width: 44px;
+        height: 44px;
+    }
+
+    /* MAIN */
+
+    .container-grid, .grid-tecnologia {
+        grid-template-columns: 1fr;
+    }
+
+    .card-info {
+        flex-direction: column;
+        align-items: start;
+        gap: 24px;
+    }
+
+    .car-infomation {
+        grid-template-columns: minmax(0, 1fr);
+        text-align: center;
+    }
+
+    .car-infomation > div:not(:last-child) { /*Estou ignorando a ultima div para colocar a borda*/
+        border-left: none;   /* Remove a linha vertical caso você tenha usado border-left */
+        border-right: none;  /* Remove a linha vertical caso você tenha usado border-right */
+        border-bottom: 1px solid var(--borda); /* Adiciona a linha horizontal */
+    }
+
+    /* Contato */
+
+    .card-contato {
+        padding: 40px;
+    }
+
+    .form {
+        padding: 20px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veloce Motors</title>
+    <link rel="icon" type="image/svg+xml" href="assets/image/favicon.svg">
+    <link rel="stylesheet" href="style/style.css">
+</head>
+
+<body>
+    <header class="topo">
+        <div class="container topo-container">
+            <a href="#inicio" class="title-principal">VELOCE <span class="text-destaque">MOTORS</span></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <nav class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="#destaque" class="link-top">Destaques</a></li>
+                    <li><a href="#modelos" class="link-top">Modelos</a></li>
+                    <li><a href="#tecnologia" class="link-top">Tecnologia</a></li>
+                    <li><a href="#contato" class="link-top">Contato</a></li>
+                    <li class="item-btn"><a href="#contato" class="link-top destaque">Agendar Test-Drive</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section id="inicio" class="bloco-inicio">
+            <article class="card">
+                <h1>VELOCE MOTORS</h1>
+                <p>Olá, seja muito bem-vindo a nossa loja de carros! Aqui você encontra motores super potentes para dar
+                    aquela arrancada inesquecível.</p>
+                <a href="#modelos" class="btn-inicio">Saiba mais</a>
+            </article>
+        </section>
+        <section id="destaque" class="bloco-destaque">
+            <div class="lista-destaque">
+                <article class="card-list active">
+                    <div class="car-img">
+                        <img src="assets/image/carros/porsche-911-turbo.png" alt="Imagem carro Porsche 911.">
+                    </div>
+                    <div class="content-carrossel">
+                        <p class="marca-car">PORSCHE</p>
+                        <h2 class="title-car">911 Turbo</h2>
+                        <p class="car-descricao">O ícone alemão em sua forma mais rápida: motor boxer biturbo, tração
+                            integral e aceleração que cola no banco.</p>
+                        <a href="#contato" class="btn-destaque">Quero conhecer <img src="assets/image/arrow-botao.svg"
+                                alt="Imagem de uma seta."></a>
+                    </div>
+                </article>
+
+                <article class="card-list">
+                    <div class="car-img">
+                        <img src="assets/image/carros/ferrari-portofino.png" alt="Imagem carro Ferrari Portofino.">
+                    </div>
+                    <div class="content-carrossel">
+                        <p class="marca-car">FERRARI</p>
+                        <h2 class="title-car">Portofino</h2>
+                        <p class="car-descricao">Conversível V8 com teto rígido retrátil, feito para estrada aberta e
+                            para chegar em grande estilo.</p>
+                        <a href="#contato" class="btn-destaque">Quero conhecer <img src="assets/image/arrow-botao.svg"
+                                alt="Imagem de uma seta."></a>
+                    </div>
+                </article>
+
+                <article class="card-list">
+                    <div class="car-img">
+                        <img src="assets/image/carros/lamborghini-aventador.png"
+                            alt="Imagem carro Lamborghini Aventador.">
+                    </div>
+                    <div class="content-carrossel">
+                        <p class="marca-car">LAMBORGHINI</p>
+                        <h2 class="title-car">Aventador</h2>
+                        <p class="car-descricao">V12 aspirado, linhas de caça e portas em tesoura. Puro espetáculo
+                            italiano em cada detalhe.</p>
+                        <a href="#contato" class="btn-destaque">Quero conhecer <img src="assets/image/arrow-botao.svg"
+                                alt="Imagem de uma seta."></a>
+                    </div>
+                </article>
+            </div>
+            <div class="arrows">
+                <button type="button" id="prev" class="botao-img" aria-label="Slide anterior">
+                    <img src="assets/image/arrow.svg" alt="Seta esquerda">
+                </button>
+                <button type="button" id="next" class="botao-img" aria-label="Próximo slide">
+                    <img src="assets/image/arrow.svg" alt="Seta direita">
+                </button>
+            </div>
+
+            <div class="number-indicators">
+                <div class="number">01</div>
+                <ul>
+                    <li class="active"></li>
+                    <li></li>
+                    <li></li>
+                </ul>
+            </div>
+        </section>
+        <section class="bloco lancamento">
+            <article class="card-lancamento">
+                <div class="car-descrition">
+                    <p class="marca-car">LANÇAMENTO 2026</p>
+                    <h2 class="title-car">Lumen E</h2>
+                    <p class="texto-car">Agilidade feita para a cidade, design minimalista que atrai olhares e o
+                        conforto inteligente que transforma a rotina — agora 100% elétrico.</p>
+                </div>
+                <div class="div-link">
+                    <a href="#modelos" class="btn-link-lancamento">Explorar Modelos <img
+                            src="assets/image/arrow-botao.svg" alt="Imagem de uma seta."></a>
+                    <a href="#tecnologia" class="btn-lancamento">Ver Especificações</a>
+                </div>
+                <img src="assets/image/carros/eletricos/car-lumen-E.jpg" alt="Imagem carro Lumen E."
+                    class="car-lancamento">
+                <div class="car-infomation">
+                    <div class="bloco-text-lancamento">
+                        <p>0-100 KM/H</p>
+                        <span>3.8 s</span>
+                    </div>
+                    <div class="bloco-text-lancamento">
+                        <p>POTÊNCIA COMBINADA</p>
+                        <span>420 cv</span>
+                    </div>
+                    <div class="bloco-text-lancamento">
+                        <p>AUTONOMIA ELÉTRICA</p>
+                        <span>540 Km</span>
+                    </div>
+                </div>
+            </article>
+        </section>
+        <section id="modelos" class="bloco">
+            <article class="card-info">
+                <div class="description-modelo">
+                    <p class="marca-car">VITRINE</p>
+                    <h2 class="title-modelo">Nossos modelos</h2>
+                </div>
+                <div class="btn-modelos">
+                    <button class="btn-active">Todos</button>
+                    <button class="btn-modelo">Esportivos</button>
+                    <button class="btn-modelo">SUVs</button>
+                    <button class="btn-modelo">Elétricos</button>
+                </div>
+            </article>
+            <div class="container-grid">
+                <article class="card-car">
+                    <div class="card-img">
+                        <span class="text-modelo-destaque">Esportivo</span>
+                        <img src="assets/image/carros/esportivos/car-strada.jpg" alt="Imagem carro Strada RS."
+                            class="img-modelo">
+                    </div>
+                    <div class="card-infomation">
+                        <div class="card-title">
+                            <h3>Strada RS</h3>
+                            <span>2026</span>
+                        </div>
+                        <div class="card-datalhe">
+                            <div class="text">
+                                <img src="assets/image/icons-car/velocimetro.svg" alt="Icone velocimetro."
+                                    class="icone-velocimetro">
+                                <span>V8 4.0 - 560cv</span>
+                            </div>
+                            <div class="text">
+                                <img src="assets/image/icons-car/engrenagem.svg" alt="Icone engrenagem."
+                                    class="icone-engrenagem">
+                                <span>Automático 8v</span>
+                            </div>
+                            <div class="text">
+                                <img src="assets/image/icons-car/posto.svg" alt="Icone Posto de Gasolina."
+                                    class="icone-posto">
+                                <span>Gasolina</span>
+                            </div>
+                        </div>
+                        <div class="card-valor">
+                            <p>A partir de</p>
+                            <div class="info-destaque">
+                                <span>R$ 689.900</span>
+                                <button>Ver detalhes</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="card-car">
+                    <div class="card-img">
+                        <span class="text-modelo-destaque">Esportivo</span>
+                        <img src="assets/image/carros/esportivos/car-corsa.jpg" alt="Imagem carro Corsa GT.">
+                    </div>
+                    <div class="card-infomation">
+                        <div class="card-title">
+                            <h3>Corsa GT</h3>
+                            <span>2026</span>
+                        </div>
+                        <div class="card-datalhe">
+
+                            <div class="text">
+                                <img src="assets/image/icons-car/velocimetro.svg" alt="Icone velocimetro."
+                                    class="icone-velocimetro">
+                                <span>V6 3.0 - 450cv</span>
+                            </div>
+                            <div class="text">
+                                <img src="assets/image/icons-car/engrenagem.svg" alt="Icone engrenagem."
+                                    class="icone-engrenagem">
+                                <span>Dupla embreagem 7v</span>
+                            </div>
+                            <div class="text">
+                                <img src="assets/image/icons-car/posto.svg" alt="Icone Posto de Gasolina."
+                                    class="icone-posto">
+                                <span>Gasolina</span>
+                            </div>
+                        </div>
+                        <div class="card-valor">
+                            <p>A partir de</p>
+                            <div class="info-destaque">
+                                <span>R$ 529.900</span>
+                                <button>Ver detalhes</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="card-car">
+                    <div class="card-img">
+                        <span class="text-modelo-destaque">SUVs</span>
+                        <img src="assets/image/carros/suvs/car-montana.jpg" alt="Imagem carro Montana X.">
+                    </div>
+                    <div class="card-infomation">
+                        <div class="card-title">
+                            <h3>Montana X</h3>
+                            <span>2026</span>
+                        </div>
+                        <div class="card-datalhe">
+                            <div class="text">
+                                <img src="assets/image/icons-car/velocimetro.svg" alt="Icone velocimetro."
+                                    class="icone-velocimetro">
+                                <p>2.0 Turbo - 310cv</p>
+                            </div>
+                            <div class="text">
+                                <img src="assets/image/icons-car/engrenagem.svg" alt="Icone engrenagem."
+                                    class="icone-engrenagem">
+                                <p>Automático 9v</p>
+
+                            </div>
+                            <div class="text">
+                                <img src="assets/image/icons-car/posto.svg" alt="Icone Posto de Gasolina."
+                                    class="icone-posto">
+                                <p>Híbrido</p>
+                            </div>
+                        </div>
+                        <div class="card-valor">
+                            <p>A partir de</p>
+                            <div class="info-destaque">
+                                <span>R$ 389.900</span>
+                                <button>Ver detalhes</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="card-car">
+                    <div class="card-img">
+                        <span class="text-modelo-destaque">SUVs</span>
+                        <img src="assets/image/carros/suvs/car-terra.jpg" alt="Imagem carro Terra Trail.">
+                    </div>
+                    <div class="card-infomation">
+                        <div class="card-title">
+                            <h3>Terra Trail</h3>
+                            <span>2025</span>
+                        </div>
+                        <div class="card-datalhe">
+                            <div class="text">
+                                <img src="assets/image/icons-car/velocimetro.svg" alt="Icone velocimetro."
+                                    class="icone-velocimetro">
+                                <p>3.0 Diesel - 265cv</p>
+                            </div>
+                            <div class="text">
+                                <img src="assets/image/icons-car/engrenagem.svg" alt="Icone engrenagem."
+                                    class="icone-engrenagem">
+                                <p>Automático 8v</p>
+                            </div>
+                            <div class="text">
+                                <img src="assets/image/icons-car/posto.svg" alt="Icone Posto de Gasolina."
+                                    class="icone-posto">
+                                <p>Diesel</p>
+                            </div>
+                        </div>
+                        <div class="card-valor">
+                            <p>A partir de</p>
+                            <div class="info-destaque">
+                                <span>R$ 344.900</span>
+                                <button>Ver detalhes</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="card-car">
+                    <div class="card-img">
+                        <span class="text-modelo-destaque">Elétricos</span>
+                        <img src="assets/image/carros/eletricos/car-lumen-E.jpg" alt="Imagem carro Lumen E.">
+                    </div>
+                    <div class="card-infomation">
+                        <div class="card-title">
+                            <h3>Lumen E</h3>
+                            <span>2026</span>
+                        </div>
+                        <div class="card-datalhe">
+                            <div class="text">
+                                <img src="assets/image/icons-car/velocimetro.svg" alt="Icone velocimetro."
+                                    class="icone-velocimetro">
+                                <p>Dual motor - 480cv</p>
+                            </div>
+                            <div class="text">
+                                <img src="assets/image/icons-car/engrenagem.svg" alt="Icone engrenagem."
+                                    class="icone-engrenagem">
+                                <p>Redução única</p>
+                            </div>
+                            <div class="text">
+                                <img src="assets/image/icons-car/posto.svg" alt="Icone Posto de Gasolina."
+                                    class="icone-posto">
+                                <p>620Km de autonomia</p>
+                            </div>
+                        </div>
+                        <div class="card-valor">
+                            <p>A partir de</p>
+                            <div class="info-destaque">
+                                <span>R$ 459.900</span>
+                                <button>Ver detalhes</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <article class="card-car">
+                    <div class="card-img">
+                        <span class="text-modelo-destaque">Elétricos</span>
+                        <img src="assets/image/carros/eletricos/car-volta.jpg" alt="Imagem carro Volta City.">
+                    </div>
+                    <div class="card-infomation">
+                        <div class="card-title">
+                            <h3>Volta City</h3>
+                            <span>2026</span>
+                        </div>
+                        <div class="card-datalhe">
+                            <div class="text">
+                                <img src="assets/image/icons-car/velocimetro.svg" alt="Icone velocimetro."
+                                    class="icone-velocimetro">
+                                <p>Motor único - 218cv</p>
+                            </div>
+                            <div class="text">
+                                <img src="assets/image/icons-car/engrenagem.svg" alt="Icone engrenagem."
+                                    class="icone-engrenagem">
+                                <p>Redução única</p>
+                            </div>
+                            <div class="text">
+                                <img src="assets/image/icons-car/posto.svg" alt="Icone Posto de Gasolina."
+                                    class="icone-posto">
+                                <p>450Km de autonomia</p>
+                            </div>
+                        </div>
+                        <div class="card-valor">
+                            <p>A partir de</p>
+                            <div class="info-destaque">
+                                <span>R$ 249.900</span>
+                                <button>Ver detalhes</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section id="tecnologia" class="bloco">
+            <article class="description-tecnologias">
+                <p class="marca-car">TECNOLOGIA & DIFERENCIAIS</p>
+                <h2 class="title-modelo">Feito para quem exige mais</h2>
+                <span>Cada Veloce une tecnologia de competição ao conforto do dia a dia.</span>
+            </article>
+            <div class="grid-tecnologia">
+                <article class="card-tecnologia">
+                    <div class="back-icon">
+                        <img src="assets/image/icone-tecnologias/alvo.svg" alt="Icone Alvo." class="icone-tecnologias">
+                    </div>
+                    <h3>Engenharia de Precisão</h3>
+                    <p>Chassi em alumínio e fibra de carbono, ajustado em pista para respostas imediatas.</p>
+                </article>
+                <article class="card-tecnologia">
+                    <div class="back-icon">
+                        <img src="assets/image/icone-tecnologias/escudo.svg" alt="Icone escudo."
+                            class="icone-tecnologias">
+                    </div>
+                    <h3>Segurança Inteligente</h3>
+                    <p>12 câmeras, radar 360° e frenagem autônoma que antecipa riscos em tempo real.</p>
+                </article>
+                <article class="card-tecnologia">
+                    <div class="back-icon">
+                        <img src="assets/image/icone-tecnologias/verificacao.svg" alt="Icone verificação."
+                            class="icone-tecnologias">
+                    </div>
+                    <h3>Garantia Estendida</h3>
+                    <p>6 anos de garantia total e 8 anos para bateria e trem de força, sem limite de km.</p>
+                </article>
+                <article class="card-tecnologia">
+                    <div class="back-icon">
+                        <img src="assets/image/icone-tecnologias/wifi.svg" alt="Icone Wi-fi." class="icone-tecnologias">
+                    </div>
+                    <h3>Conectividade</h3>
+                    <p>Atualizações over-the-air, app Veloce e integração nativa com seu smartphone.</p>
+                </article>
+            </div>
+        </section>
+        <section id="contato" class="bloco">
+            <article class="card-contato">
+                <div class="card-description">
+                    <p class="marca-car">ATENDIMENTO EXCLUSIVO</p>
+                    <h2 class="title-modelo">Seu próximo Veloce começa aqui</h2>
+                    <span>Agende um test-drive ou simule condições de pagamento. Um consultor responde em até 1 dia
+                        útil.</span>
+                </div>
+                <form id="form-contato" class="form">
+                    <div>
+                        <label for="nome" class="label">Nome</label>
+                        <input 
+                            type="text" 
+                            id="nome" 
+                            class="input" 
+                            placeholder="Seu nome completo" 
+                            required
+                        >
+                    </div>
+                    <div>
+                        <label for="email" class="label">E-mail</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            class="input" 
+                            placeholder="Seu E-mail" 
+                            required
+                        >
+                        <span id="feedback-email" class="feedback-email" aria-live="polite"></span>
+                    </div>
+                    <div>
+                        <label for="modelo" class="label">Modelo de interesse</label>
+                        <select name="modelo" id="modelo" class="input select">
+                            <option value="" disabled selected>Selecione um modelo</option>
+                            <option value="porsche 911-turbo">Porsche 911</option>
+                            <option value="strada RS">Strada RS</option>
+                            <option value="corsa gt">Corsa GT</option>
+                            <option value="montana X">Montana X</option>
+                            <option value="terra trail">Terra Trail</option>
+                            <option value="lumen e">Lumen E</option>
+                            <option value="volta city">Volta City</option>
+                            <option value="portofino">Portofino</option>
+                            <option value="aventador">Aventador</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-input">Solicitar Atendimento</button>
+                    <div id="mensagem-contato" class="mensagem-contato" aria-live="polite"></div>
+                </form>
+            </article>
+        </section>
+    </main>
+    <footer class="rodape">
+        <div class="footer-grid">
+            <article class="card-footer">
+                <h2>VELOCE <span>MOTORS</span></h2>
+                <p>Esportivos, SUVs e elétricos com engenharia de precisão e atendimento sob medida.</p>
+            </article>
+            <article class="card-footer">
+                <h2>Links rápidos</h2>
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#modelos">Modelos</a></li>
+                    <li><a href="#tecnologia">Tecnologia</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </article>
+            <article class="card-footer">
+                <h2>Showroom</h2>
+                <p>Av. das Velocidades, 1200 — Aldeota Fortaleza · CE · 60150-000</p>
+                <p>Seg a Sex: 9h às 19h Sábado: 9h às 14h</p>
+                <p>(99) 9999-9999 - contato@velocemotors.com</p>
+            </article>
+        </div>
+        <div class="footer-copy">
+            <p>&copy; 2026 Veloce Motors. Marca fictícia para fins de demonstração.</p>
+            <p>Desenvolvido por Walison José.</p>
+        </div>
+    </footer>
+    <script src="script/script.js"></script>
+</body>
+
+</html>
