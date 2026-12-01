@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+
+:root {
+    --background: #080b0d;
+    --background-cards: #131519;
+    --background-header: #080B0C;
+    --btn: #1C9EFF;
+    --textos: #9B9FA3;
+    --textos-hover: #DFE1E4;
+    --titles: #F1F3F6;
+    --title-destaque: #00B8FF;
+    --vidro-btn: #082340;
+    --vidroTransparente: #0f172acc;
+    --borda: #ffffff14;
+    --borda-btn-black: #183365;
+    --borda-btn-hover: #0080ff;
+    --background-information: #0E1113;
+    --background-btn-black: #0c0f12;
+    --background-btn-detalhe: #272b31;
+    --text-btn-black: #FFFFFF;
+    --background-bloco-input: #0E1523;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    list-style: none;
+}
+
+html {
+    scroll-behavior: smooth;
+}
