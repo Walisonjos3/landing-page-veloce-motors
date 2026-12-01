@@ -1,3 +1,5 @@
+
+// BLOCO DESTAQUE
 const secaoDestaque = document.querySelector('#destaque');
 const botaoAnterior = document.querySelector('#prev');
 const botaoProximo = document.querySelector('#next');
@@ -42,4 +44,28 @@ botaoAnterior.addEventListener('click', () => {
     secaoDestaque.style.setProperty('--calculo', '-1');
     indiceAtual = indiceAtual - 1 < primeiroIndice ? ultimoIndice : indiceAtual - 1;
     atualizarCarrossel();
+});
+
+// MENU TOGGLE
+
+document.addEventListener('DOMContentLoaded', () => {
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    const linksMenu = document.querySelectorAll('.nav-menu a');
+
+    if (menuToggle && navMenu) {
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('ativo');
+            navMenu.classList.toggle('aberto');
+        });
+
+        linksMenu.forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('ativo');
+                navMenu.classList.remove('aberto');
+            });
+        });
+    } else {
+        console.error('Erro: ID menuToggle ou navMenu não encontrado no HTML!');
+    }
 });
