@@ -870,6 +870,36 @@ h1 {
     filter: brightness(1.1); /*Acende a cor do botão quando passa o mouse*/
 }
 
+.feedback-email {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.85rem;
+    min-height: 1.2em;
+}
+
+.feedback-email.valido {
+    color: #00B8FF;
+}
+
+.feedback-email.invalido {
+    color: #ff6b6b;
+}
+
+.mensagem-contato {
+    margin-top: 12px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--textos);
+}
+
+.mensagem-contato.sucesso {
+    color: #00B8FF;
+}
+
+.mensagem-contato.erro {
+    color: #ff6b6b;
+}
+
 /* Footer */
 
 .rodape {
@@ -930,6 +960,8 @@ h1 {
     color: var(--textos);
     font-size: 13px;
 }
+
+
 
 /* Responsividade nos Tablets */
 
