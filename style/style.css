@@ -192,3 +192,231 @@ h1 {
     background-color: #00B8FF;
     transform: translateY(-4px);
 }
+
+/* DESTAQUE */
+
+.bloco-destaque {
+    --calculo: 1; /*Criei uma variável para ajudar na mudança de estilo.*/
+    min-height: 75vh;
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.lista-destaque {
+    position: relative;
+    width: 100%;
+    min-height: 75vh;
+}
+
+.card-list {
+    position: absolute;
+    inset: 0;
+    width: min(70vh, 100%);/*Usa 70% da altura da tela, mas não deixa passar de 100% dela.*/
+    height: 100%;
+    margin: auto;
+    opacity: 0;
+    pointer-events: none; /*o card fica invisível e não bloqueia cliques em nada que esteja por baixo ou ao redor.*/
+    transform: translateX(calc(100vw * var(--calculo))); /*Se você clicar em Próximo, quero que o slide entre vindo de um lado. Se clicar em Anterior, quero que venha do outro lado.*/
+    transition: transform 0.5s ease, opacity 0.5s ease; /*diz para o navegador suavizar a mudança de posição*/
+}
+
+.card-list::before {
+    content: '';
+    position: absolute;
+    height: 200px;
+    width: 100%;
+    top: 50%;
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+    pointer-events: none;
+}
+
+.car-img {
+    position: absolute;
+    inset: 0;
+    top: 50%;
+    transform: translateY(-50%); /*Serve para centralizar o carro*/
+}
+
+.car-img img {
+    width: 100%;
+    transform: rotate(0deg);
+    transition: transform 0.6s ease 0.2s;
+}
+
+.content-carrossel {
+    position: absolute;
+    top: 4%;
+    right: 0;
+    width: 70%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 10px;
+    z-index: 2;
+}
+
+.content-carrossel .marca-car,
+.content-carrossel .title-car,
+.content-carrossel .car-descricao,
+.content-carrossel .btn-destaque {
+    opacity: 0;
+    transform: translateX(calc(120px * var(--calculo)));
+    transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.content-carrossel .marca-car {
+    transition-delay: 0.2s;
+}
+
+.content-carrossel .title-car {
+    transition-delay: 0.3s;
+}
+
+.content-carrossel .car-descricao {
+    transition-delay: 0.4s;
+}
+
+.content-carrossel .btn-destaque {
+    transition-delay: 0.5s;
+}
+
+.card-list.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+.card-list.active .car-img img {
+    transform: rotate(-20deg);
+}
+
+.card-list.active .content-carrossel .marca-car,
+.card-list.active .content-carrossel .title-car,
+.card-list.active .content-carrossel .car-descricao,
+.card-list.active .content-carrossel .btn-destaque {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.marca-car {
+    color: var(--title-destaque);
+    font-weight: bold;
+    line-height: 1em;
+}
+
+.title-car {
+    font-size: 4rem;
+    color: var(--titles);
+}
+
+.car-descricao {
+    font-size: 14px;
+    text-align: right;
+    max-width: 400px;
+    color: var(--textos);
+    line-height: 1.5;
+}
+
+.btn-destaque {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 12px;
+    padding: 12px 20px;
+    background: linear-gradient(to right, var(--btn), #0092be);
+    text-decoration: none;
+    color: var(--titles);
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.5s ease;
+}
+
+.btn-destaque:hover {
+    background: linear-gradient(to right, #00B8FF, var(--btn));
+    transform: translateY(-4px);
+}
+
+.number-indicators {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 200px;
+    width: 90vw;
+    max-width: 1150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 15px;
+    z-index: 1;
+    pointer-events: none; /*O navegador ignora este elemento na hora de detectar mouse, toque ou clique*/
+}
+
+.number-indicators ul {
+    display: flex;
+    gap: 10px;
+}
+
+.number-indicators ul li {
+    width: 25px;
+    height: 8px;
+    background-color: #DFE1E4;
+    border-radius: 999px;
+    transition: all 0.4s ease;
+}
+
+.number-indicators ul li.active {
+    width: 40px;
+    background-color: var(--title-destaque);
+}
+
+.arrows {
+    width: 80vw;
+    max-width: 1100px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    justify-content: space-between;
+    z-index: 2;
+}
+
+.botao-img:nth-child(1) img {
+    transform: scale(-1);
+}
+
+.botao-img {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--background-cards);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    background-color: #fff;
+}
+
+.botao-img img {
+    width: 24px;
+}
+
+.botao-img:hover {
+    background-color: var(--title-destaque);
+}
+
+.number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--titles);
+}
+
+.bloco {
+    padding: 80px 0px;
+    max-width: 1200px;
+}
