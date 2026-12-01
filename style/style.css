@@ -785,3 +785,87 @@ h1 {
     width: 30px;
     height: 30px;
 }
+
+/* Bloco contato */
+
+.card-contato {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 32px 64px;
+    padding: 48px;
+    background-color: var(--background-bloco-input);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+}
+
+.card-description {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 32px;
+    background-color: var(--background-cards);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+}
+
+.form div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.label {
+    display: block;
+    color: var(--textos-hover);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.input {
+    background-color: var(--background-information);
+    color: var(--text-btn-black);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 15px 16px;
+    font-size: 15px;
+    width: 100%;
+    transition: border-color 0.2s ease;
+}
+
+.input::placeholder {
+    color: var(--textos);
+}
+
+.input:focus {
+    outline: none;
+    border-color: var(--btn);
+}
+
+.select { /*Como faço para ajeitar a setinha que ficou muito no canto ?*/
+    cursor: pointer;
+}
+
+.btn-input {
+    background-color: var(--btn);
+    border-radius: 12px;
+    border: none;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    color: var(--text-btn-black);
+    padding: 16px;
+    margin-top: 4px;
+    transition: filter 0.2s ease;
+    box-shadow: 0px 4px 20px var(--borda-btn-black);
+}
+
+.btn-input:hover {
+    filter: brightness(1.1); /*Acende a cor do botão quando passa o mouse*/
+}
