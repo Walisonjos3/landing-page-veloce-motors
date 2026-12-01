@@ -33,3 +33,115 @@
 html {
     scroll-behavior: smooth;
 }
+
+body {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--background);
+    max-width: 1200px; 
+    margin: 0 auto;  /*Tive que utlizar margin para centralizar o body, pois o justify-content bugava com o header.*/
+    padding: 0 24px;
+    overflow-x: hidden; /*Deixa sem rolagem horizontal.*/
+    color: var(--textos);
+}
+
+.topo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100; /* Garante que fique por cima de tudo */
+    padding: 24px 0;
+    background-color: #080b0dcc; /* Fundo escuro translúcido para o blur aparecer */
+    border-bottom: 1px solid var(--borda);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px); /* Garante o blur funcione no Safari (iPhone/Mac) */
+}
+
+.topo-container {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    width: 100%;
+}
+
+.nav-menu {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.nav-menu ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    width: 100%;
+}
+
+.nav-menu .item-btn {
+    margin-left: auto; /* Empurra o botão azul para a direita no PC */
+}
+
+
+.nav-menu ul li:first-child { /* Empurra os links para o meio*/
+    margin-left: auto;
+}
+
+.link-top {
+    color: var(--textos);
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.5s ease;
+}
+
+.link-top:hover {
+    color: var(--textos-hover);
+}
+
+.link-top.destaque {
+    display: inline-block;
+    color: var(--text-btn-black);
+    background-color: var(--btn);
+    font-weight: 600;
+    font-size: 15px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.link-top.destaque:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.title-principal {
+    color: var(--titles);
+    font-size: 18px;
+    font-weight: 800;
+    text-decoration: none;
+    margin-right: auto;
+}
+
+.text-destaque {
+    color: var(--btn);
+}
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.menu-toggle .bar {
+    width: 24px;
+    height: 2px;
+    background-color: var(--titles);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
