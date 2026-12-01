@@ -722,3 +722,66 @@ h1 {
     background-color: #132233;
     border: 1px solid var(--borda-btn-hover);
 }
+
+/* Bloco Tecnologias */
+
+.description-tecnologias {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 60px;
+}
+
+.description-tecnologias span {
+    font-size: 18px;
+    font-weight: normal;
+    color: var(--textos);
+
+}
+
+.grid-tecnologia {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.card-tecnologia {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: var(--background-cards);
+    border-radius: 20px;
+    border: 1px solid var(--borda);
+    padding: 24px;
+    transition: all 0.5s ease;
+}
+
+.card-tecnologia h3 {
+    color: var(--titles);
+}
+
+.card-tecnologia p {
+    line-height: 1.6; /*A altura da linha vai ser de 1.6*/
+    color: var(--textos);
+    
+}
+
+.card-tecnologia:hover {
+    transform: scale(1.03);
+    border-color: var(--borda-btn-hover);
+}
+
+.back-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #1833656e;
+    border-radius: 18px;
+    padding: 10px;
+    width: 50px;
+}
+
+.icone-tecnologias {
+    width: 30px;
+    height: 30px;
+}
