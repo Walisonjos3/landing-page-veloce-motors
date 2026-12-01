@@ -420,3 +420,113 @@ h1 {
     padding: 80px 0px;
     max-width: 1200px;
 }
+
+/* Bloco Lançamento */
+
+.bloco.lancamento {
+    padding: 0;
+}
+
+.card-lancamento {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px;
+    gap: 50px;
+}
+
+.car-descrition {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    
+}
+
+.texto-car {
+    max-width: 400px;
+    text-align: justify;
+    color: var(--textos);
+    line-height: 1.5;
+}
+
+.div-link {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn-link-lancamento {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 12px;
+    box-shadow: 0px 6px 20px #1b2b56;
+    padding: 12px 20px;
+    background: linear-gradient(to right, var(--btn), #0092be);
+    text-decoration: none;
+    color: var(--titles);
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-link-lancamento:hover {
+    background-color: #00B8FF;
+    transform: translateY(-4px);
+}
+
+.btn-lancamento {
+    border-radius: 12px;
+    padding: 12px 20px;
+    background-color: var(--background-btn-black);
+    border: 1px solid var(--borda);
+    text-decoration: none;
+    color: var(--titles);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-lancamento:hover {
+    background-color: var(--borda-btn-black);
+    border: 1px solid #0080ff;
+}
+
+.car-lancamento {
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+}
+
+.car-infomation {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background-color: var(--background-btn-black);
+    border: 1px solid var(--borda); 
+    border-radius: 16px;
+    margin-top: 24px;
+    overflow: hidden;
+}
+
+.bloco-text-lancamento {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 8px;
+    padding: 24px 32px;
+}
+
+/* Cria a linha divisória apenas ENTRE os itens */
+.bloco-text-lancamento + .bloco-text-lancamento {
+  border-left: 1px solid var(--borda);
+}
+
+.bloco-text-lancamento p {
+    font-size: 14px;
+    color: #8a94a6;
+}
+
+.bloco-text-lancamento span {
+    font-size: 26px;
+    font-weight: bold;
+    color: var(--titles);
+}
