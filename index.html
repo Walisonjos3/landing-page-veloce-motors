@@ -332,7 +332,7 @@
                 <article class="card-car">
                     <div class="card-img">
                         <span class="text-modelo-destaque">Elétricos</span>
-                        <img src="assets/image/carros/eletricos/car-volta.jpg" alt="Imagem carro Lumen E.">
+                        <img src="assets/image/carros/eletricos/car-volta.jpg" alt="Imagem carro Volta City.">
                     </div>
                     <div class="card-infomation">
                         <div class="card-title">
@@ -414,19 +414,32 @@
                     <span>Agende um test-drive ou simule condições de pagamento. Um consultor responde em até 1 dia
                         útil.</span>
                 </div>
-                <form class="form">
+                <form id="form-contato" class="form">
                     <div>
                         <label for="nome" class="label">Nome</label>
-                        <input type="text" id="nome" class="input" placeholder="Seu nome completo" required>
+                        <input 
+                            type="text" 
+                            id="nome" 
+                            class="input" 
+                            placeholder="Seu nome completo" 
+                            required
+                        >
                     </div>
                     <div>
                         <label for="email" class="label">E-mail</label>
-                        <input type="email" id="email" class="input" placeholder="Seu E-mail" required>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            class="input" 
+                            placeholder="Seu E-mail" 
+                            required
+                        >
+                        <span id="feedback-email" class="feedback-email" aria-live="polite"></span>
                     </div>
                     <div>
                         <label for="modelo" class="label">Modelo de interesse</label>
-                        <select name="" id="modelo" class="input select">
-                            <option value="modelo" disabled selected>Selecione um modelo</option>
+                        <select name="modelo" id="modelo" class="input select">
+                            <option value="" disabled selected>Selecione um modelo</option>
                             <option value="porsche 911-turbo">Porsche 911</option>
                             <option value="strada RS">Strada RS</option>
                             <option value="corsa gt">Corsa GT</option>
@@ -439,6 +452,7 @@
                         </select>
                     </div>
                     <button type="submit" class="btn-input">Solicitar Atendimento</button>
+                    <div id="mensagem-contato" class="mensagem-contato" aria-live="polite"></div>
                 </form>
             </article>
         </section>
@@ -472,4 +486,5 @@
     </footer>
     <script src="script/script.js"></script>
 </body>
+
 </html>
