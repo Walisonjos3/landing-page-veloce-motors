@@ -975,3 +975,117 @@ h1 {
         height: 44px;
     }
 }
+
+/* Responsividade nos Celulares */
+
+@media (max-width: 768px) {
+
+    /* HEADER */
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--background-header);
+        border-bottom: 1px solid var(--borda);
+        padding: 24px;
+    }
+
+    .nav-menu.aberto {
+        display: block;
+    }
+
+    .nav-menu ul {
+        flex-direction: column;
+        align-items: start;
+        gap: 20px;
+    }
+
+    .nav-menu ul li:first-child,
+    .nav-menu .item-btn {
+        margin-left: 0;
+    }
+
+    .nav-menu .item-btn {
+        margin-left: 0;
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    .nav-menu .link-top.destaque {
+        display: block;
+        width: 100%;
+        text-align: center;
+    }
+
+    /* DESTAQUE */
+
+    .title-car {
+        font-size: 2.5rem;
+    }
+
+    .content-carrossel {
+        width: 100%;
+        top: 10%;
+        right: 0;
+        align-items: end;
+        text-align: center;
+    }
+
+    .car-descricao {
+        text-align:right;
+    }
+
+    .arrows {
+        width: 92vw;
+        top: 75%;
+    }
+
+    .botao-img {
+        width: 44px;
+        height: 44px;
+    }
+
+    /* MAIN */
+
+    .container-grid, .grid-tecnologia {
+        grid-template-columns: 1fr;
+    }
+
+    .card-info {
+        flex-direction: column;
+        align-items: start;
+        gap: 24px;
+    }
+
+    .car-infomation {
+        grid-template-columns: minmax(0, 1fr);
+        text-align: center;
+    }
+
+    .car-infomation > div:not(:last-child) { /*Estou ignorando a ultima div para colocar a borda*/
+        border-left: none;   /* Remove a linha vertical caso você tenha usado border-left */
+        border-right: none;  /* Remove a linha vertical caso você tenha usado border-right */
+        border-bottom: 1px solid var(--borda); /* Adiciona a linha horizontal */
+    }
+
+    /* Contato */
+
+    .card-contato {
+        padding: 40px;
+    }
+
+    .form {
+        padding: 20px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
