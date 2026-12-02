@@ -220,16 +220,6 @@ h1 {
     transition: transform 0.5s ease, opacity 0.5s ease; /*diz para o navegador suavizar a mudança de posição*/
 }
 
-.card-list::before {
-    content: '';
-    position: absolute;
-    height: 200px;
-    width: 100%;
-    top: 50%;
-    border-top: 1px solid rgba(255, 255, 255, 0.35);
-    pointer-events: none;
-}
-
 .car-img {
     position: absolute;
     inset: 0;
@@ -1134,6 +1124,7 @@ h1 {
         top: 100%;
         left: 0;
         width: 100%;
+        box-sizing: border-box;
         background-color: var(--background-header);
         border-bottom: 1px solid var(--borda);
         padding: 24px;
@@ -1145,8 +1136,9 @@ h1 {
 
     .nav-menu ul {
         flex-direction: column;
-        align-items: start;
+        align-items: stretch;
         gap: 20px;
+        width: 100%;
     }
 
     .nav-menu ul li:first-child,
@@ -1163,6 +1155,7 @@ h1 {
     .nav-menu .link-top.destaque {
         display: block;
         width: 100%;
+        box-sizing: border-box;
         text-align: center;
     }
 
@@ -1177,16 +1170,18 @@ h1 {
         top: 10%;
         right: 0;
         align-items: end;
-        text-align: center;
+        text-align: right;
     }
 
     .car-descricao {
-        text-align:right;
+        text-align: right;
+        max-width: 280px;
     }
 
     .arrows {
-        width: 92vw;
-        top: 75%;
+        width: 100%;
+        top: 85%;
+        padding: 0 8px;
     }
 
     .botao-img {
@@ -1195,6 +1190,16 @@ h1 {
     }
 
     /* MAIN */
+
+    h1 {
+        font-size: 2.25rem;
+        text-align: center;
+    }
+
+    .title-modelo {
+        font-size: 2rem;
+        line-height: 1.15;
+    }
 
     .container-grid, .grid-tecnologia {
         grid-template-columns: 1fr;
@@ -1220,7 +1225,7 @@ h1 {
     /* Contato */
 
     .card-contato {
-        padding: 40px;
+        padding: 24px;
     }
 
     .form {
