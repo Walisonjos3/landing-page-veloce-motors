@@ -184,3 +184,44 @@ if (formularioContato) {
         }
     });
 }
+
+// FILTRO DA VITRINI DE CARROS
+
+function iniciarFiltrosVitrine() {
+    const botoesFiltro = document.querySelectorAll('.btn-modelos button');
+    const cardsVitrine = document.querySelectorAll('#modelos .card-car');
+
+    for (let i = 0; i < botoesFiltro.length; i++) {
+        botoesFiltro[i].addEventListener('click', () => {
+            const textoBotao = botoesFiltro[i].textContent.trim().toLowerCase();
+
+            // Atualiza qual botão está ativo
+            for (let j = 0; j < botoesFiltro.length; j++) {
+                botoesFiltro[j].classList.remove('btn-active');
+                botoesFiltro[j].classList.add('btn-modelo');
+            }
+            botoesFiltro[i].classList.remove('btn-modelo');
+            botoesFiltro[i].classList.add('btn-active');
+
+            // Verifica o span de categoria de cada card
+            for (let k = 0; k < cardsVitrine.length; k++) {
+                const spanCategoria = cardsVitrine[k].querySelector('.text-modelo-destaque');
+                const textoCategoria = spanCategoria ? spanCategoria.textContent.trim().toLowerCase() : '';
+
+                if (textoBotao === 'todos') {
+                    cardsVitrine[k].classList.remove('oculto');
+                } else if (textoBotao === 'esportivos' && textoCategoria.includes('esportiv')) {
+                    cardsVitrine[k].classList.remove('oculto');
+                } else if (textoBotao === 'suvs' && textoCategoria.includes('suv')) {
+                    cardsVitrine[k].classList.remove('oculto');
+                } else if (textoBotao === 'elétricos' && (textoCategoria.includes('elétric') || textoCategoria.includes('eletric'))) {
+                    cardsVitrine[k].classList.remove('oculto');
+                } else {
+                    cardsVitrine[k].classList.add('oculto');
+                }
+            }
+        });
+    }
+}
+
+document.addEventListener('DOMContentLoaded', iniciarFiltrosVitrine);
