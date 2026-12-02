@@ -222,7 +222,7 @@
                 </article>
                 <article class="card-car">
                     <div class="card-img">
-                        <span class="text-modelo-destaque">SUVs</span>
+                        <span class="text-modelo-destaque">SUV</span>
                         <img src="assets/image/carros/suvs/car-montana.jpg" alt="Imagem carro Montana X.">
                     </div>
                     <div class="card-infomation">
@@ -259,7 +259,7 @@
                 </article>
                 <article class="card-car">
                     <div class="card-img">
-                        <span class="text-modelo-destaque">SUVs</span>
+                        <span class="text-modelo-destaque">SUV</span>
                         <img src="assets/image/carros/suvs/car-terra.jpg" alt="Imagem carro Terra Trail.">
                     </div>
                     <div class="card-infomation">
@@ -295,7 +295,7 @@
                 </article>
                 <article class="card-car">
                     <div class="card-img">
-                        <span class="text-modelo-destaque">Elétricos</span>
+                        <span class="text-modelo-destaque">Elétrico</span>
                         <img src="assets/image/carros/eletricos/car-lumen-E.jpg" alt="Imagem carro Lumen E.">
                     </div>
                     <div class="card-infomation">
@@ -331,7 +331,7 @@
                 </article>
                 <article class="card-car">
                     <div class="card-img">
-                        <span class="text-modelo-destaque">Elétricos</span>
+                        <span class="text-modelo-destaque">Elétrico</span>
                         <img src="assets/image/carros/eletricos/car-volta.jpg" alt="Imagem carro Volta City.">
                     </div>
                     <div class="card-infomation">
@@ -365,6 +365,19 @@
                         </div>
                     </div>
                 </article>
+            </div>
+            <div id="modal-carro" class="modal-fundo">
+                <div class="modal-conteudo">
+                    <button type="button" id="fechar-modal" class="modal-fechar"
+                        aria-label="Fechar modal">&times;</button>
+                    <img id="modal-imagem" src="" alt="">
+                    <span id="modal-categoria" class="modal-categoria"></span>
+                    <h3 id="modal-nome"></h3>
+                    <span id="modal-ano" class="modal-ano"></span>
+                    <div id="modal-detalhes" class="modal-detalhes"></div>
+                    <strong id="modal-preco" class="modal-preco"></strong>
+                    <button type="button" id="ir-contato-modal" class="modal-btn-contato">Agendar Test-Drive</button>
+                </div>
             </div>
         </section>
         <section id="tecnologia" class="bloco">
@@ -417,23 +430,11 @@
                 <form id="form-contato" class="form">
                     <div>
                         <label for="nome" class="label">Nome</label>
-                        <input 
-                            type="text" 
-                            id="nome" 
-                            class="input" 
-                            placeholder="Seu nome completo" 
-                            required
-                        >
+                        <input type="text" id="nome" class="input" placeholder="Seu nome completo" required>
                     </div>
                     <div>
                         <label for="email" class="label">E-mail</label>
-                        <input 
-                            type="email" 
-                            id="email" 
-                            class="input" 
-                            placeholder="Seu E-mail" 
-                            required
-                        >
+                        <input type="email" id="email" class="input" placeholder="Seu E-mail" required>
                         <span id="feedback-email" class="feedback-email" aria-live="polite"></span>
                     </div>
                     <div>
