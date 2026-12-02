@@ -38,10 +38,8 @@ body {
     display: flex;
     flex-direction: column;
     background-color: var(--background);
-    max-width: 1200px; 
-    margin: 0 auto;  /*Tive que utlizar margin para centralizar o body, pois o justify-content bugava com o header.*/
-    padding: 0 24px;
-    overflow-x: hidden; /*Deixa sem rolagem horizontal.*/
+    margin: 0;
+    padding: 0;
     color: var(--textos);
 }
 
@@ -52,12 +50,15 @@ body {
     top: 0;
     left: 0;
     width: 100%;
-    z-index: 100; /* Garante que fique por cima de tudo */
+    z-index: 100;
+    /* Garante que fique por cima de tudo */
     padding: 24px 0;
-    background-color: #080b0dcc; /* Fundo escuro translúcido para o blur aparecer */
+    background-color: #080b0dcc;
+    /* Fundo escuro translúcido para o blur aparecer */
     border-bottom: 1px solid var(--borda);
     backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px); /* Garante o blur funcione no Safari (iPhone/Mac) */
+    -webkit-backdrop-filter: blur(12px);
+    /* Garante o blur funcione no Safari (iPhone/Mac) */
 }
 
 .topo-container {
@@ -82,11 +83,13 @@ body {
 }
 
 .nav-menu .item-btn {
-    margin-left: auto; /* Empurra o botão azul para a direita no PC */
+    margin-left: auto;
+    /* Empurra o botão azul para a direita no PC */
 }
 
 
-.nav-menu ul li:first-child { /* Empurra os links para o meio*/
+.nav-menu ul li:first-child {
+    /* Empurra os links para o meio*/
     margin-left: auto;
 }
 
@@ -148,6 +151,20 @@ body {
     transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
+/* Main */
+
+main {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+}
+
 /* INICIO */
 
 .bloco-inicio {
@@ -165,7 +182,7 @@ body {
     align-items: center;
     gap: 20px;
 }
-    
+
 h1 {
     color: var(--titles);
     font-size: 50px;
@@ -196,10 +213,13 @@ h1 {
 /* DESTAQUE */
 
 .bloco-destaque {
-    --calculo: 1; /*Criei uma variável para ajudar na mudança de estilo.*/
+    --calculo: 1;
+    /*Criei uma variável para ajudar na mudança de estilo.*/
     min-height: 75vh;
     position: relative;
     margin-bottom: 40px;
+
+    overflow: clip;
 }
 
 .lista-destaque {
@@ -211,20 +231,25 @@ h1 {
 .card-list {
     position: absolute;
     inset: 0;
-    width: min(70vh, 100%);/*Usa 70% da altura da tela, mas não deixa passar de 100% dela.*/
+    width: min(70vh, 100%);
+    /*Usa 70% da altura da tela, mas não deixa passar de 100% dela.*/
     height: 100%;
     margin: auto;
     opacity: 0;
-    pointer-events: none; /*o card fica invisível e não bloqueia cliques em nada que esteja por baixo ou ao redor.*/
-    transform: translateX(calc(100vw * var(--calculo))); /*Se você clicar em Próximo, quero que o slide entre vindo de um lado. Se clicar em Anterior, quero que venha do outro lado.*/
-    transition: transform 0.5s ease, opacity 0.5s ease; /*diz para o navegador suavizar a mudança de posição*/
+    pointer-events: none;
+    /*o card fica invisível e não bloqueia cliques em nada que esteja por baixo ou ao redor.*/
+    transform: translateX(calc(100vw * var(--calculo)));
+    /*Se você clicar em Próximo, quero que o slide entre vindo de um lado. Se clicar em Anterior, quero que venha do outro lado.*/
+    transition: transform 0.5s ease, opacity 0.5s ease;
+    /*diz para o navegador suavizar a mudança de posição*/
 }
 
 .car-img {
     position: absolute;
     inset: 0;
     top: 50%;
-    transform: translateY(-50%); /*Serve para centralizar o carro*/
+    transform: translateY(-50%);
+    /*Serve para centralizar o carro*/
 }
 
 .car-img img {
@@ -341,7 +366,8 @@ h1 {
     justify-content: flex-end;
     gap: 15px;
     z-index: 1;
-    pointer-events: none; /*O navegador ignora este elemento na hora de detectar mouse, toque ou clique*/
+    pointer-events: none;
+    /*O navegador ignora este elemento na hora de detectar mouse, toque ou clique*/
 }
 
 .number-indicators ul {
@@ -409,6 +435,8 @@ h1 {
 .bloco {
     padding: 80px 0px;
     max-width: 1200px;
+    width: 100%;
+    min-width: 0;
 }
 
 /* Bloco Lançamento */
@@ -429,7 +457,7 @@ h1 {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    
+
 }
 
 .texto-car {
@@ -483,6 +511,10 @@ h1 {
 }
 
 .car-lancamento {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
     border: 1px solid var(--borda);
     border-radius: 16px;
 }
@@ -491,7 +523,7 @@ h1 {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     background-color: var(--background-btn-black);
-    border: 1px solid var(--borda); 
+    border: 1px solid var(--borda);
     border-radius: 16px;
     margin-top: 24px;
     overflow: hidden;
@@ -506,8 +538,8 @@ h1 {
 }
 
 /* Cria a linha divisória apenas ENTRE os itens */
-.bloco-text-lancamento + .bloco-text-lancamento {
-  border-left: 1px solid var(--borda);
+.bloco-text-lancamento+.bloco-text-lancamento {
+    border-left: 1px solid var(--borda);
 }
 
 .bloco-text-lancamento p {
@@ -555,7 +587,8 @@ h1 {
     font-size: 14px;
     line-height: 20px;
     border: 1px solid var(--borda);
-    border-radius: 999px; /* Deixa totalmente redondo nas pontas */
+    border-radius: 999px;
+    /* Deixa totalmente redondo nas pontas */
     transition: all 0.3s ease;
 }
 
@@ -587,7 +620,8 @@ h1 {
     background-color: var(--background-cards);
     border: 1px solid var(--borda);
     border-radius: 16px;
-    overflow: hidden; /* Corta os cantos superiores da imagem no formato do card */
+    overflow: hidden;
+    /* Corta os cantos superiores da imagem no formato do card */
     transition: transform 0.4s ease, all 0.5s ease;
 }
 
@@ -597,24 +631,29 @@ h1 {
 }
 
 .card-img {
-    position: relative; /* Serve de referência para a etiqueta "Esportivos" */
+    position: relative;
+    /* Serve de referência para a etiqueta "Esportivos" */
     width: 100%;
-    height: 200px; /* Altura fixa para todas as fotos ficarem alinhadas */
+    height: 200px;
+    /* Altura fixa para todas as fotos ficarem alinhadas */
     background-color: #0b0d10;
     transition: transform 0.4s ease;
 }
 
 .card-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover; /* Preenche o espaço sem esticar ou achatar o carro */
-  object-position: center; /* Mantém o carro centralizado no corte */
-  display: block; /* Remove aquela bordinha branca fantasma embaixo da img */
-  transition: all 0.3s ease;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Preenche o espaço sem esticar ou achatar o carro */
+    object-position: center;
+    /* Mantém o carro centralizado no corte */
+    display: block;
+    /* Remove aquela bordinha branca fantasma embaixo da img */
+    transition: all 0.3s ease;
 }
 
 .card-car:hover .card-img img {
-  transform: scale(1.05);
+    transform: scale(1.05);
 }
 
 .text-modelo-destaque {
@@ -627,9 +666,11 @@ h1 {
     font-size: 12px;
     font-weight: 500;
     padding: 6px 12px;
-    border-radius: 999px; /* Deixa totalmente redondo nas pontas */
+    border-radius: 999px;
+    /* Deixa totalmente redondo nas pontas */
     border: 1px solid var(--borda);
-    z-index: 1; /*Sem isso, quando passava o mouse por cima, o span sumia.*/
+    z-index: 1;
+    /*Sem isso, quando passava o mouse por cima, o span sumia.*/
 }
 
 .card-infomation {
@@ -644,7 +685,10 @@ h1 {
     align-items: center;
     gap: 14px;
 }
-.icone-velocimetro, .icone-engrenagem, .icone-posto {
+
+.icone-velocimetro,
+.icone-engrenagem,
+.icone-posto {
     width: 24px;
     height: 24px;
 }
@@ -730,6 +774,8 @@ h1 {
     align-items: center;
     padding: 20px;
     z-index: 200;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .modal-fundo.ativo {
@@ -749,6 +795,8 @@ h1 {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    box-sizing: border-box;
+    min-width: 0;
 }
 
 .modal-conteudo img {
@@ -862,9 +910,10 @@ h1 {
 }
 
 .card-tecnologia p {
-    line-height: 1.6; /*A altura da linha vai ser de 1.6*/
+    line-height: 1.6;
+    /*A altura da linha vai ser de 1.6*/
     color: var(--textos);
-    
+
 }
 
 .card-tecnologia:hover {
@@ -949,7 +998,8 @@ h1 {
     border-color: var(--btn);
 }
 
-.select { /*Como faço para ajeitar a setinha que ficou muito no canto ?*/
+.select {
+    /*Como faço para ajeitar a setinha que ficou muito no canto ?*/
     cursor: pointer;
 }
 
@@ -968,7 +1018,8 @@ h1 {
 }
 
 .btn-input:hover {
-    filter: brightness(1.1); /*Acende a cor do botão quando passa o mouse*/
+    filter: brightness(1.1);
+    /*Acende a cor do botão quando passa o mouse*/
 }
 
 .feedback-email {
@@ -1008,6 +1059,14 @@ h1 {
     margin-top: 80px;
 }
 
+.footer-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+}
+
 .footer-grid {
     display: grid;
     grid-template-columns: 1.5fr 1fr 1.2fr;
@@ -1019,7 +1078,8 @@ h1 {
     color: var(--titles);
     font-size: 13px;
     font-weight: 700;
-    text-transform: uppercase; /*Vai deixar todas as letras maiúsculas.*/
+    text-transform: uppercase;
+    /*Vai deixar todas as letras maiúsculas.*/
     margin-bottom: 16px;
 }
 
@@ -1030,7 +1090,8 @@ h1 {
 .card-footer p {
     color: var(--textos);
     font-size: 14px;
-    line-height: 1.6; /*A altura da linha vai ser de 1.6*/
+    line-height: 1.6;
+    /*A altura da linha vai ser de 1.6*/
     margin-bottom: 12px;
 }
 
@@ -1061,8 +1122,6 @@ h1 {
     color: var(--textos);
     font-size: 13px;
 }
-
-
 
 /* Responsividade nos Tablets */
 
@@ -1095,7 +1154,7 @@ h1 {
     }
 
     .car-descricao {
-        text-align:right;
+        text-align: right;
     }
 
     .arrows {
@@ -1161,33 +1220,89 @@ h1 {
 
     /* DESTAQUE */
 
-    .title-car {
-        font-size: 2.5rem;
+    .bloco-destaque {
+        min-height: 680px;
+    }
+
+    .lista-destaque {
+        min-height: 620px;
+    }
+
+    .card-list {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 10px;
+
+        transform: translateX(calc(100% * var(--calculo)));
+    }
+
+    .car-img {
+        position: relative;
+        inset: auto;
+        top: auto;
+        transform: none;
+        height: 260px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .car-img img {
+        width: 100%;
+        max-width: 500px;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+    .card-list.active .car-img img {
+        transform: rotate(-15deg);
     }
 
     .content-carrossel {
+        position: relative;
+        top: auto;
+        right: auto;
         width: 100%;
-        top: 10%;
-        right: 0;
-        align-items: end;
-        text-align: right;
+        height: auto;
+        padding: 0 45px;
+        align-items: center;
+        text-align: center;
     }
 
     .car-descricao {
-        text-align: right;
-        max-width: 280px;
+        text-align: center;
+        max-width: 32ch;
+    }
+
+    .title-car {
+        font-size: 2.2rem;
     }
 
     .arrows {
         width: 100%;
-        top: 85%;
-        padding: 0 8px;
+        top: 40%;
+        padding: 0 4px;
     }
 
-    .botao-img {
-        width: 44px;
-        height: 44px;
+    .number-indicators {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        transform: none;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
     }
+
+    .number {
+        font-size: 2rem;
+    }
+
 
     /* MAIN */
 
@@ -1201,7 +1316,8 @@ h1 {
         line-height: 1.15;
     }
 
-    .container-grid, .grid-tecnologia {
+    .container-grid,
+    .grid-tecnologia {
         grid-template-columns: 1fr;
     }
 
@@ -1216,10 +1332,14 @@ h1 {
         text-align: center;
     }
 
-    .car-infomation > div:not(:last-child) { /*Estou ignorando a ultima div para colocar a borda*/
-        border-left: none;   /* Remove a linha vertical caso você tenha usado border-left */
-        border-right: none;  /* Remove a linha vertical caso você tenha usado border-right */
-        border-bottom: 1px solid var(--borda); /* Adiciona a linha horizontal */
+    .car-infomation>div:not(:last-child) {
+        /*Estou ignorando a ultima div para colocar a borda*/
+        border-left: none;
+        /* Remove a linha vertical caso você tenha usado border-left */
+        border-right: none;
+        /* Remove a linha vertical caso você tenha usado border-right */
+        border-bottom: 1px solid var(--borda);
+        /* Adiciona a linha horizontal */
     }
 
     /* Contato */
