@@ -723,10 +723,115 @@ h1 {
     border: 1px solid var(--borda-btn-hover);
 }
 
-/* filtro dos carros */
+/* Filtro dos carros */
 
 .card-car.oculto {
     display: none;
+}
+
+/* Página modal dos carros */
+
+.modal-fundo {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(8, 11, 13, 0.85);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 200;
+}
+
+.modal-fundo.ativo {
+    display: flex;
+}
+
+.modal-conteudo {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background-color: var(--background-cards);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.modal-conteudo img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.modal-fechar {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--borda);
+    background-color: var(--background-btn-black);
+    color: var(--titles);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.modal-categoria {
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--title-destaque);
+    background-color: var(--background-btn-black);
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+.modal-conteudo h3 {
+    font-size: 1.6rem;
+    color: var(--titles);
+}
+
+.modal-ano {
+    color: var(--textos);
+    font-size: 0.9rem;
+}
+
+.modal-detalhes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    background-color: var(--background-information);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    color: var(--textos-hover);
+    font-size: 0.9rem;
+}
+
+.modal-preco {
+    font-size: 1.3rem;
+    color: var(--titles);
+}
+
+.modal-btn-contato {
+    margin-top: 6px;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background-color: var(--btn);
+    color: var(--text-btn-black);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.modal-btn-contato:hover {
+    filter: brightness(1.1);
 }
 
 /* Bloco Tecnologias */
@@ -1125,5 +1230,24 @@ h1 {
     .footer-grid {
         grid-template-columns: 1fr;
         gap: 20px;
+    }
+
+    /* Bloco modal dos carros */
+
+    .modal-conteudo {
+        padding: 18px;
+        gap: 10px;
+    }
+
+    .modal-conteudo img {
+        height: 170px;
+    }
+
+    .modal-conteudo h3 {
+        font-size: 1.35rem;
+    }
+
+    .modal-btn-contato {
+        width: 100%;
     }
 }
